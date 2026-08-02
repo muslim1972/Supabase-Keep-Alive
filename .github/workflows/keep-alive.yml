@@ -2,9 +2,9 @@ name: Supabase Central Keep Alive
 
 on:
   schedule:
-    # يعمل كل 3 أيام في منتصف الليل
+    # Runs every 3 days at midnight
     - cron: '0 0 */3 * *'
-  workflow_dispatch: # يتيح لك تشغيله يدوياً من واجهة GitHub
+  workflow_dispatch: # Allows manual trigger from GitHub UI
 
 jobs:
   ping-all-databases:
@@ -12,19 +12,28 @@ jobs:
     steps:
       - name: Ping Jumlati Database
         run: |
-          curl -s -X GET "https://hslpavldgvlpkvqgogcc.supabase.co/rest/v1/?limit=1" \
+          curl -s -X POST "https://hslpavldgvlpkvqgogcc.supabase.co/auth/v1/recover" \
           -H "apikey: sb_publishable_TWh1clomfOIbJSDGfOEyKQ_QCnYnSwQ" \
-          -H "Authorization: Bearer sb_publishable_TWh1clomfOIbJSDGfOEyKQ_QCnYnSwQ"
+          -H "Content-Type: application/json" \
+          -d '{"email": "keep-alive-ping@example.com"}'
 
       - name: Ping InfTeleKarbala / NoorTech Database
         run: |
-          curl -s -X GET "https://jvnjkqxpnhridlbczkgw.supabase.co/rest/v1/?limit=1" \
+          curl -s -X POST "https://jvnjkqxpnhridlbczkgw.supabase.co/auth/v1/recover" \
           -H "apikey: sb_publishable_WSFpLJv1U6t-VezOuSWwZw_Dr8PvoyS" \
-          -H "Authorization: Bearer sb_publishable_WSFpLJv1U6t-VezOuSWwZw_Dr8PvoyS"
+          -H "Content-Type: application/json" \
+          -d '{"email": "keep-alive-ping@example.com"}'
 
       - name: Ping ShamilApp Chat Database
         run: |
-          curl -s -X GET "https://vrsuvebfqubzejpmoqqe.supabase.co/rest/v1/?limit=1" \
+          curl -s -X POST "https://vrsuvebfqubzejpmoqqe.supabase.co/auth/v1/recover" \
           -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyc3V2ZWJmcXViemVqcG1vcXFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ1MjEzODIsImV4cCI6MjA3MDA5NzM4Mn0.Mn0GUTVR_FlXBlA2kDkns31wSysWxwG7u7DEWNdF08Q" \
-          -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZyc3V2ZWJmcXViemVqcG1vcXFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ1MjEzODIsImV4cCI6MjA3MDA5NzM4Mn0.Mn0GUTVR_FlXBlA2kDkns31wSysWxwG7u7DEWNdF08Q"
-
+          -H "Content-Type: application/json" \
+          -d '{"email": "keep-alive-ping@example.com"}'
+          
+      - name: Ping ShamilApp Gram Database
+        run: |
+          curl -s -X POST "https://cblyqhyuljflchzgnhzb.supabase.co/auth/v1/recover" \
+          -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNibHlxaHl1bGpmbGNoemduaHpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEyMjY2MjUsImV4cCI6MjA3NjgwMjYyNX0.EMLD-6LcmtQirmq36PhpVWBjGwwqm53CR8aFYyxYAdM" \
+          -H "Content-Type: application/json" \
+          -d '{"email": "keep-alive-ping@example.com"}'
